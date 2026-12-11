@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>chrome-ringan benchmark page</title>
+<style>
+  body { font-family: sans-serif; margin: 16px; }
+  .row { display: flex; gap: 8px; padding: 2px 0; border-bottom: 1px solid #ddd; }
+  .cell { flex: 1; }
+  .hot { color: #b00; font-weight: bold; }
+</style>
+</head>
+<body>
+<h1>Benchmark page</h1>
+<p>Deterministic local page: JavaScript builds 3000 DOM rows, then writes
+the BENCH-DONE marker. No network, no randomness — every browser loads
+exactly the same work.</p>
+<div id="app"></div>
+<script>
+  const app = document.getElementById('app');
+  const frag = document.createDocumentFragment();
+  for (let i = 0; i < 3000; i++) {
+    const row = document.createElement('div');
+    row.className = 'row';
+    for (let c = 0; c < 4; c++) {
+      const cell = document.createElement('div');
+      cell.className = 'cell' + (i % 97 === 0 ? ' hot' : '');
+      cell.textContent = 'row ' + i + ' col ' + c + ' — the quick brown fox jumps over the lazy dog';
+      row.appendChild(cell);
+    }
+    frag.appendChild(row);
+  }
+  app.appendChild(frag);
+  const done = document.createElement('div');
+  done.id = 'bench-done';
+  done.textContent = 'BENCH-DONE';
+  document.body.appendChild(done);
+</script>
+</body>
+</html>
